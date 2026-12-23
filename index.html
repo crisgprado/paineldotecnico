@@ -383,6 +383,22 @@
   .scripts-coming-title{font-size:14.5px;font-weight:700;margin-bottom:5px;color:var(--text-secondary)}
   .scripts-coming-desc{font-size:12.5px;line-height:1.65}
 
+  /* SCRIPTS DE MANUTENÇÃO */
+  .maint-intro{background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:20px 24px;color:var(--text-secondary);font-size:13px;line-height:1.7;margin-bottom:18px}
+  .maint-intro strong{color:var(--text-primary)}
+  .maint-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .maint-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:all .3s;position:relative;overflow:hidden}
+  .maint-card:hover{border-color:var(--border-hover);box-shadow:var(--shadow-purple)}
+  .maint-icon{font-size:26px;margin-bottom:9px}
+  .maint-title{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--text-primary)}
+  .maint-desc{font-size:12.5px;color:var(--text-muted);line-height:1.65;margin-bottom:12px}
+  .maint-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .maint-actions .btn{padding:8px 14px;font-size:12px}
+  .maint-code{display:none;margin-top:14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:14px;max-height:340px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.65;color:var(--purple-glow);white-space:pre}
+  .maint-code.open{display:block}
+  [data-theme="light"] .maint-code{color:#5b21b6}
+  @media(max-width:900px){.maint-grid{grid-template-columns:1fr}}
+
   /* SOBRE */
   .sobre-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}
   .sobre-main{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:30px}
@@ -682,7 +698,7 @@
     <div class="section-header">
       <div class="section-tag">🛠️ Ferramentas</div>
       <h2 class="section-title">Scripts e <span>Suporte Técnico</span></h2>
-      <p class="section-desc">Ferramentas e recursos para otimizar seus atendimentos técnicos.</p>
+      <p class="section-desc">Scripts PowerShell de manutenção prontos para copiar e colar, e recursos para otimizar seus atendimentos técnicos.</p>
     </div>
     <div class="support-hero">
       <div class="support-visual">🛡️</div>
@@ -702,17 +718,472 @@
     </div>
     <div style="margin-bottom:18px;">
       <h3 style="font-size:15px;font-weight:700;margin-bottom:14px;">📋 Scripts de Manutenção</h3>
-      <div class="scripts-coming">
-        <span class="scripts-coming-icon">⏳</span>
-        <div class="scripts-coming-title">Em breve — Scripts de Limpeza e Manutenção</div>
-        <div class="scripts-coming-desc">Estamos preparando uma biblioteca de scripts PowerShell para limpeza de disco, otimização do sistema, remoção de malware e diagnóstico de hardware.<br><strong style="color:var(--purple-light);">Fique ligado nas novidades!</strong></div>
+      <div class="maint-intro">
+        Scripts <strong>PowerShell</strong> prontos para o atendimento: copie e cole no PowerShell do cliente, ou baixe o arquivo <strong>.ps1</strong>.
+        Cada script explica o que faz nos comentários e <strong>pede confirmação antes de apagar ou verificar qualquer coisa</strong>.
+        Quando indicado, abra o PowerShell como <strong>Administrador</strong> (botão direito no menu Iniciar &gt; Terminal/PowerShell como administrador).
       </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;">
-      <div class="card"><div style="font-size:26px;margin-bottom:9px;">🧹</div><div style="font-size:13.5px;font-weight:700;margin-bottom:5px;">Limpeza do Sistema</div><div style="font-size:12px;color:var(--text-muted);">Scripts para limpeza de cache, arquivos temporários e otimização.</div><div style="margin-top:11px;" class="tag">Em breve</div></div>
-      <div class="card"><div style="font-size:26px;margin-bottom:9px;">🛡️</div><div style="font-size:13.5px;font-weight:700;margin-bottom:5px;">Segurança e Malware</div><div style="font-size:12px;color:var(--text-muted);">Verificação e remoção de ameaças, limpeza de registro.</div><div style="margin-top:11px;" class="tag">Em breve</div></div>
-      <div class="card"><div style="font-size:26px;margin-bottom:9px;">💾</div><div style="font-size:13.5px;font-weight:700;margin-bottom:5px;">Diagnóstico de HD</div><div style="font-size:12px;color:var(--text-muted);">Verificação de saúde do disco, análise SMART e recuperação.</div><div style="margin-top:11px;" class="tag">Em breve</div></div>
-      <div class="card"><div style="font-size:26px;margin-bottom:9px;">📊</div><div style="font-size:13.5px;font-weight:700;margin-bottom:5px;">Relatório de Sistema</div><div style="font-size:12px;color:var(--text-muted);">Geração de relatório completo com specs de hardware e software.</div><div style="margin-top:11px;" class="tag">Em breve</div></div>
+      <div class="maint-grid">
+      <div class="maint-card">
+        <div class="maint-icon">🧹</div>
+        <div class="maint-title">Limpeza do Sistema</div>
+        <div class="maint-desc">Mostra o tamanho das pastas temporárias e só apaga o conteúdo depois da sua confirmação. Não toca em documentos do cliente.</div>
+        <span class="tag">💠 PowerShell</span> <span class="tag">Administrador recomendado</span>
+        <div class="maint-actions">
+          <button class="btn btn-outline" onclick="toggleMaint('limpeza', this)">👁️ Ver script</button>
+          <button class="btn btn-success" onclick="copyMaint('limpeza', this)">📋 Copiar script</button>
+          <button class="btn btn-outline" onclick="downloadMaint('limpeza', 'limpeza-do-sistema.ps1')">💾 Baixar .ps1</button>
+        </div>
+        <pre class="maint-code" id="maint-code-limpeza"># ============================================================
+# CGP TECH TI - Painel do Técnico
+# Limpeza do Sistema (PowerShell)
+#
+# O que faz: mostra o tamanho das pastas temporárias e, só
+# depois da sua confirmação, apaga o CONTEÚDO delas.
+# Não apaga documentos, fotos nem arquivos do usuário.
+# Recomendado: PowerShell como Administrador. Sem admin,
+# os itens do Windows são apenas ignorados.
+# ============================================================
+
+$ErrorActionPreference = &#x27;SilentlyContinue&#x27;
+
+function Test-Admin {
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = New-Object Security.Principal.WindowsPrincipal($id)
+    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Get-TamanhoMB($caminho) {
+    if (-not (Test-Path -LiteralPath $caminho)) { return 0 }
+    $soma = (Get-ChildItem -LiteralPath $caminho -Recurse -Force |
+        Measure-Object -Property Length -Sum).Sum
+    if (-not $soma) { return 0 }
+    return [math]::Round($soma / 1MB, 1)
+}
+
+function Format-Tamanho($mb) {
+    if ($mb -ge 1024) { return (&#x27;{0:N2} GB&#x27; -f ($mb / 1024)) }
+    return (&#x27;{0:N1} MB&#x27; -f $mb)
+}
+
+$admin = Test-Admin
+if (-not $admin) {
+    Write-Host &#x27;AVISO: PowerShell sem administrador.&#x27; -ForegroundColor Yellow
+    Write-Host &#x27;Só os temporários do usuário serão limpos. Para limpar tudo, feche e abra como Administrador.&#x27;
+    Write-Host &#x27;&#x27;
+}
+
+# Pastas que serão limpas (somente o conteúdo, nunca a pasta)
+$alvos = @(
+    @{ Nome = &#x27;Temporários do usuário&#x27;;                 Caminho = $env:TEMP },
+    @{ Nome = &#x27;Temporários do Windows&#x27;;                 Caminho = &#x27;C:\Windows\Temp&#x27; },
+    @{ Nome = &#x27;Cache de downloads do Windows Update&#x27;;   Caminho = &#x27;C:\Windows\SoftwareDistribution\Download&#x27; }
+)
+
+Write-Host &#x27;=== O que pode ser limpo ===&#x27; -ForegroundColor Cyan
+$totalAntes = 0
+foreach ($alvo in $alvos) {
+    $alvo.MB = Get-TamanhoMB $alvo.Caminho
+    $totalAntes += $alvo.MB
+    Write-Host (&#x27;{0,-42} {1,10}  ({2})&#x27; -f $alvo.Nome, (Format-Tamanho $alvo.MB), $alvo.Caminho)
+}
+Write-Host (&#x27;{0,-42} {1,10}&#x27; -f &#x27;TOTAL&#x27;, (Format-Tamanho $totalAntes))
+Write-Host &#x27;&#x27;
+
+$resposta = Read-Host &#x27;Apagar o conteúdo dessas pastas? (S/N)&#x27;
+if ($resposta -notmatch &#x27;^[sS]&#x27;) {
+    Write-Host &#x27;Cancelado. Nada foi apagado.&#x27;
+    return
+}
+
+$liberado = 0
+foreach ($alvo in $alvos) {
+    if (-not (Test-Path -LiteralPath $alvo.Caminho)) { continue }
+    Write-Host (&#x27;Limpando: {0}...&#x27; -f $alvo.Nome)
+
+    # O cache do Windows Update exige parar os serviços antes
+    $cacheUpdate = $alvo.Caminho -like &#x27;*SoftwareDistribution*&#x27;
+    if ($cacheUpdate -and $admin) {
+        Stop-Service -Name wuauserv, bits -Force
+    }
+    try {
+        Get-ChildItem -LiteralPath $alvo.Caminho -Force |
+            Remove-Item -Recurse -Force
+    }
+    finally {
+        if ($cacheUpdate -and $admin) {
+            Start-Service -Name wuauserv, bits
+        }
+    }
+
+    $depois = Get-TamanhoMB $alvo.Caminho
+    $liberado += [math]::Max(0, $alvo.MB - $depois)
+}
+
+# Lixeira: confirmação separada, porque pode ter arquivo do usuário
+Write-Host &#x27;&#x27;
+$resposta = Read-Host &#x27;Esvaziar a Lixeira também? Confira antes se não há nada importante nela. (S/N)&#x27;
+if ($resposta -match &#x27;^[sS]&#x27;) {
+    Clear-RecycleBin -Force
+    Write-Host &#x27;Lixeira esvaziada.&#x27;
+}
+
+# Limpeza de componentes do Windows (DISM): opcional e demorada
+if ($admin) {
+    Write-Host &#x27;&#x27;
+    $resposta = Read-Host &#x27;Rodar a limpeza de componentes do Windows (DISM)? Pode demorar alguns minutos. (S/N)&#x27;
+    if ($resposta -match &#x27;^[sS]&#x27;) {
+        DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+    }
+}
+
+Write-Host &#x27;&#x27;
+Write-Host (&#x27;=== Limpeza concluída. Espaço liberado nas pastas temporárias: {0} ===&#x27; -f (Format-Tamanho $liberado)) -ForegroundColor Green
+Write-Host &#x27;(Lixeira e DISM não entram nessa conta.)&#x27;</pre>
+      </div>
+      <div class="maint-card">
+        <div class="maint-icon">🛡️</div>
+        <div class="maint-title">Segurança e Malware</div>
+        <div class="maint-desc">Status do Windows Defender, assinaturas, ameaças detectadas, firewall, atualizações pendentes e inicialização. Verificação rápida opcional.</div>
+        <span class="tag">💠 PowerShell</span> <span class="tag">Administrador recomendado</span>
+        <div class="maint-actions">
+          <button class="btn btn-outline" onclick="toggleMaint('seguranca', this)">👁️ Ver script</button>
+          <button class="btn btn-success" onclick="copyMaint('seguranca', this)">📋 Copiar script</button>
+          <button class="btn btn-outline" onclick="downloadMaint('seguranca', 'seguranca-e-malware.ps1')">💾 Baixar .ps1</button>
+        </div>
+        <pre class="maint-code" id="maint-code-seguranca"># ============================================================
+# CGP TECH TI - Painel do Técnico
+# Segurança e Malware (PowerShell)
+#
+# O que faz: mostra o status do Windows Defender, atualiza
+# as assinaturas, lista ameaças já detectadas, confere o
+# firewall, as atualizações pendentes e os programas que
+# iniciam com o Windows. A verificação rápida é opcional.
+# Não baixa nenhum programa de terceiros e não mexe no
+# registro do Windows (limpeza de registro não é recomendada).
+# Recomendado: PowerShell como Administrador.
+# ============================================================
+
+$ErrorActionPreference = &#x27;SilentlyContinue&#x27;
+
+function Test-Admin {
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = New-Object Security.Principal.WindowsPrincipal($id)
+    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+if (-not (Test-Admin)) {
+    Write-Host &#x27;AVISO: PowerShell sem administrador. Algumas informações podem não aparecer.&#x27; -ForegroundColor Yellow
+    Write-Host &#x27;&#x27;
+}
+
+# ---------- Status do Windows Defender ----------
+Write-Host &#x27;=== Windows Defender ===&#x27; -ForegroundColor Cyan
+$status = Get-MpComputerStatus
+if (-not $status) {
+    Write-Host &#x27;Windows Defender não encontrado (outro antivírus pode estar ativo).&#x27;
+} else {
+    Write-Host (&#x27;Antivírus ativo:            {0}&#x27; -f $status.AntivirusEnabled)
+    Write-Host (&#x27;Proteção em tempo real:     {0}&#x27; -f $status.RealTimeProtectionEnabled)
+    Write-Host (&#x27;Proteção contra adulteração:{0}&#x27; -f $status.IsTamperProtected)
+    Write-Host (&#x27;Assinaturas atualizadas em: {0}&#x27; -f $status.AntivirusSignatureLastUpdated)
+    if ($status.AntivirusSignatureLastUpdated) {
+        $dias = ((Get-Date) - $status.AntivirusSignatureLastUpdated).Days
+        if ($dias -gt 3) {
+            Write-Host (&#x27;ATENÇÃO: assinaturas com {0} dias. Atualize abaixo.&#x27; -f $dias) -ForegroundColor Yellow
+        }
+    }
+    Write-Host (&#x27;Última verificação rápida:  {0}&#x27; -f $status.QuickScanEndTime)
+    Write-Host (&#x27;Última verificação completa:{0}&#x27; -f $status.FullScanEndTime)
+
+    Write-Host &#x27;&#x27;
+    $resposta = Read-Host &#x27;Atualizar as assinaturas do Defender agora? (S/N)&#x27;
+    if ($resposta -match &#x27;^[sS]&#x27;) {
+        Update-MpSignature
+        $novo = Get-MpComputerStatus
+        Write-Host (&#x27;Assinaturas agora em: {0}&#x27; -f $novo.AntivirusSignatureLastUpdated) -ForegroundColor Green
+    }
+}
+
+# ---------- Ameaças já detectadas ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Ameaças detectadas (histórico) ===&#x27; -ForegroundColor Cyan
+$ameacas = Get-MpThreatDetection | Select-Object -First 10
+if (-not $ameacas) {
+    Write-Host &#x27;Nenhuma detecção registrada.&#x27;
+} else {
+    $ameacas | Format-Table InitialDetectionTime, ThreatID, ActionSuccess -AutoSize
+    Write-Host &#x27;Detalhes completos: Segurança do Windows &gt; Proteção contra vírus e ameaças &gt; Histórico de proteção.&#x27;
+}
+
+# ---------- Firewall ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Firewall do Windows ===&#x27; -ForegroundColor Cyan
+Get-NetFirewallProfile |
+    Format-Table Name, Enabled, DefaultInboundAction, DefaultOutboundAction -AutoSize
+
+# ---------- Atualizações pendentes (somente leitura) ----------
+Write-Host &#x27;&#x27;
+$resposta = Read-Host &#x27;Verificar atualizações do Windows pendentes? Pode demorar um pouco. (S/N)&#x27;
+if ($resposta -match &#x27;^[sS]&#x27;) {
+    try {
+        $sessao = New-Object -ComObject Microsoft.Update.Session
+        $busca = $sessao.CreateUpdateSearcher()
+        $resultado = $busca.Search(&#x27;IsInstalled=0 and IsHidden=0&#x27;)
+        if ($resultado.Updates.Count -eq 0) {
+            Write-Host &#x27;Nenhuma atualização pendente.&#x27; -ForegroundColor Green
+        } else {
+            Write-Host (&#x27;{0} atualização(ões) pendente(s):&#x27; -f $resultado.Updates.Count) -ForegroundColor Yellow
+            foreach ($update in $resultado.Updates) {
+                Write-Host (&#x27; - {0}&#x27; -f $update.Title)
+            }
+            Write-Host &#x27;Instale pelo Windows Update (Configurações &gt; Windows Update).&#x27;
+        }
+    } catch {
+        Write-Host &#x27;Não foi possível consultar o Windows Update agora.&#x27;
+    }
+}
+
+# ---------- Programas que iniciam com o Windows ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Programas na inicialização ===&#x27; -ForegroundColor Cyan
+Get-CimInstance Win32_StartupCommand |
+    Format-Table Name, Location -AutoSize
+Write-Host &#x27;Para desativar algum: Ctrl+Shift+Esc &gt; aba Inicializar.&#x27;
+
+# ---------- Verificação rápida (opcional, por último) ----------
+if ($status) {
+    Write-Host &#x27;&#x27;
+    $resposta = Read-Host &#x27;Rodar a verificação rápida do Defender agora? Leva alguns minutos. (S/N)&#x27;
+    if ($resposta -match &#x27;^[sS]&#x27;) {
+        Start-MpScan -ScanType QuickScan
+        Write-Host &#x27;Verificação rápida concluída.&#x27; -ForegroundColor Green
+        $recentes = Get-MpThreatDetection | Select-Object -First 5
+        if ($recentes) {
+            Write-Host &#x27;Detecções recentes:&#x27;
+            $recentes | Format-Table InitialDetectionTime, ThreatID, ActionSuccess -AutoSize
+        } else {
+            Write-Host &#x27;Nenhuma ameaça encontrada.&#x27;
+        }
+    }
+}
+
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Verificação de segurança concluída ===&#x27; -ForegroundColor Green</pre>
+      </div>
+      <div class="maint-card">
+        <div class="maint-icon">💾</div>
+        <div class="maint-title">Diagnóstico de HD/SSD</div>
+        <div class="maint-desc">Saúde dos discos (SMART resumido), espaço livre e erros de disco no log do Windows. chkdsk opcional, somente leitura.</div>
+        <span class="tag">💠 PowerShell</span> <span class="tag">Administrador recomendado</span>
+        <div class="maint-actions">
+          <button class="btn btn-outline" onclick="toggleMaint('hd', this)">👁️ Ver script</button>
+          <button class="btn btn-success" onclick="copyMaint('hd', this)">📋 Copiar script</button>
+          <button class="btn btn-outline" onclick="downloadMaint('hd', 'diagnostico-de-hd.ps1')">💾 Baixar .ps1</button>
+        </div>
+        <pre class="maint-code" id="maint-code-hd"># ============================================================
+# CGP TECH TI - Painel do Técnico
+# Diagnóstico de HD/SSD (PowerShell)
+#
+# O que faz: mostra a saúde dos discos (SMART resumido do
+# Windows), o espaço livre de cada unidade e erros de disco
+# recentes no log do Windows. O chkdsk é opcional e roda
+# SOMENTE LEITURA (sem /f, não corrige nada sozinho).
+# O SMART detalhado depende do fabricante/controladora;
+# quando não houver dados, o script avisa.
+# Recomendado: PowerShell como Administrador (para o SMART).
+# ============================================================
+
+$ErrorActionPreference = &#x27;SilentlyContinue&#x27;
+
+function Test-Admin {
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = New-Object Security.Principal.WindowsPrincipal($id)
+    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+if (-not (Test-Admin)) {
+    Write-Host &#x27;AVISO: PowerShell sem administrador. Os dados SMART podem não aparecer.&#x27; -ForegroundColor Yellow
+    Write-Host &#x27;&#x27;
+}
+
+# ---------- Discos físicos ----------
+Write-Host &#x27;=== Discos físicos ===&#x27; -ForegroundColor Cyan
+$discos = Get-PhysicalDisk
+$discos | Format-Table FriendlyName, MediaType, HealthStatus, OperationalStatus,
+    @{ Name = &#x27;Tamanho (GB)&#x27;; Expression = { [math]::Round($_.Size / 1GB) } } -AutoSize
+
+foreach ($disco in $discos) {
+    if ($disco.HealthStatus -ne &#x27;Healthy&#x27;) {
+        Write-Host (&#x27;ATENÇÃO: o disco &quot;{0}&quot; está com saúde &quot;{1}&quot;. Faça backup dos dados importantes antes de qualquer outra coisa.&#x27; -f $disco.FriendlyName, $disco.HealthStatus) -ForegroundColor Red
+    }
+}
+
+# ---------- SMART resumido ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== SMART resumido (quando o disco informa) ===&#x27; -ForegroundColor Cyan
+foreach ($disco in $discos) {
+    Write-Host (&#x27;Disco: {0}&#x27; -f $disco.FriendlyName)
+    try {
+        $smart = Get-StorageReliabilityCounter -PhysicalDisk $disco -ErrorAction Stop
+        Write-Host (&#x27;  Temperatura:          {0} °C&#x27; -f $smart.Temperature)
+        Write-Host (&#x27;  Desgaste (Wear):      {0}%&#x27; -f $smart.Wear)
+        Write-Host (&#x27;  Erros de leitura:     {0}&#x27; -f $smart.ReadErrorsTotal)
+        Write-Host (&#x27;  Erros de escrita:     {0}&#x27; -f $smart.WriteErrorsTotal)
+        Write-Host (&#x27;  Horas ligado:         {0}&#x27; -f $smart.PowerOnHours)
+    } catch {
+        Write-Host &#x27;  Sem dados SMART por aqui (depende do fabricante/controladora).&#x27;
+        Write-Host &#x27;  Para o SMART detalhado, use a ferramenta do fabricante do disco.&#x27;
+    }
+}
+
+# ---------- Espaço livre ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Espaço livre por unidade ===&#x27; -ForegroundColor Cyan
+Get-Volume | Where-Object { $_.DriveLetter } | ForEach-Object {
+    $livreGB = [math]::Round($_.SizeRemaining / 1GB, 1)
+    $totalGB = [math]::Round($_.Size / 1GB, 1)
+    $pctLivre = if ($_.Size -gt 0) { [math]::Round(100 * $_.SizeRemaining / $_.Size) } else { 0 }
+    $linha = &#x27;{0}:  {1}  -  {2} GB livres de {3} GB ({4}% livre)&#x27; -f $_.DriveLetter, $_.FileSystemLabel, $livreGB, $totalGB, $pctLivre
+    if ($pctLivre -lt 15) {
+        Write-Host ($linha + &#x27;  &lt;-- POUCO ESPAÇO&#x27;) -ForegroundColor Yellow
+    } else {
+        Write-Host $linha
+    }
+}
+
+# ---------- Erros de disco recentes no log ----------
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Erros de disco nos últimos 30 dias (log do Windows) ===&#x27; -ForegroundColor Cyan
+$desde = (Get-Date).AddDays(-30)
+$eventos = Get-WinEvent -FilterHashtable @{ LogName = &#x27;System&#x27;; Level = 2, 3; StartTime = $desde } -MaxEvents 300 |
+    Where-Object { $_.ProviderName -match &#x27;disk|Ntfs|stor&#x27; } |
+    Select-Object -First 10
+if (-not $eventos) {
+    Write-Host &#x27;Nenhum erro de disco registrado no período.&#x27;
+} else {
+    $eventos | Format-Table TimeCreated, ProviderName, Id, LevelDisplayName -AutoSize
+    Write-Host &#x27;Erros repetidos de disk/Ntfs podem indicar disco ou cabo com problema.&#x27;
+}
+
+# ---------- chkdsk somente leitura (opcional) ----------
+Write-Host &#x27;&#x27;
+$resposta = Read-Host &#x27;Rodar o chkdsk somente leitura na unidade C:? Ele só verifica, não corrige. (S/N)&#x27;
+if ($resposta -match &#x27;^[sS]&#x27;) {
+    chkdsk.exe C:
+    Write-Host &#x27;Se o chkdsk apontar erros, agende a correção com o cliente (chkdsk C: /f exige reiniciar).&#x27;
+}
+
+Write-Host &#x27;&#x27;
+Write-Host &#x27;=== Diagnóstico de disco concluído ===&#x27; -ForegroundColor Green</pre>
+      </div>
+      <div class="maint-card">
+        <div class="maint-icon">📊</div>
+        <div class="maint-title">Relatório de Sistema</div>
+        <div class="maint-desc">Modelo, CPU, RAM, discos, Windows, IP/MAC e programas instalados. Resumo na tela e opção de salvar .txt para o chamado.</div>
+        <span class="tag">💠 PowerShell</span> <span class="tag">Não precisa de administrador</span>
+        <div class="maint-actions">
+          <button class="btn btn-outline" onclick="toggleMaint('relatorio', this)">👁️ Ver script</button>
+          <button class="btn btn-success" onclick="copyMaint('relatorio', this)">📋 Copiar script</button>
+          <button class="btn btn-outline" onclick="downloadMaint('relatorio', 'relatorio-de-sistema.ps1')">💾 Baixar .ps1</button>
+        </div>
+        <pre class="maint-code" id="maint-code-relatorio"># ============================================================
+# CGP TECH TI - Painel do Técnico
+# Relatório de Sistema (PowerShell)
+#
+# O que faz: coleta modelo, processador, memória, discos,
+# versão do Windows, rede (IP/MAC) e programas instalados.
+# Mostra o resumo na tela e oferece salvar um arquivo .txt
+# na Área de Trabalho, para anexar no chamado.
+# Não precisa de administrador e não altera nada no PC.
+# ============================================================
+
+$ErrorActionPreference = &#x27;SilentlyContinue&#x27;
+
+$linhas = New-Object System.Collections.Generic.List[string]
+function Add-Linha($texto = &#x27;&#x27;) { $linhas.Add($texto) }
+
+$cs   = Get-CimInstance Win32_ComputerSystem
+$bios = Get-CimInstance Win32_BIOS
+$so   = Get-CimInstance Win32_OperatingSystem
+$cpu  = Get-CimInstance Win32_Processor | Select-Object -First 1
+
+Add-Linha &#x27;============================================================&#x27;
+Add-Linha &#x27;RELATÓRIO DE SISTEMA - CGP TECH TI&#x27;
+Add-Linha (&#x27;Gerado em: {0}&#x27; -f (Get-Date -Format &#x27;dd/MM/yyyy HH:mm&#x27;))
+Add-Linha &#x27;============================================================&#x27;
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Computador ---&#x27;
+Add-Linha (&#x27;Nome do PC:     {0}&#x27; -f $env:COMPUTERNAME)
+Add-Linha (&#x27;Usuário:        {0}&#x27; -f $env:USERNAME)
+Add-Linha (&#x27;Fabricante:     {0}&#x27; -f $cs.Manufacturer)
+Add-Linha (&#x27;Modelo:         {0}&#x27; -f $cs.Model)
+Add-Linha (&#x27;Nº de série:    {0}&#x27; -f $bios.SerialNumber)
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Processador e memória ---&#x27;
+Add-Linha (&#x27;Processador:    {0}&#x27; -f $cpu.Name.Trim())
+Add-Linha (&#x27;Núcleos/threads:{0} / {1}&#x27; -f $cpu.NumberOfCores, $cpu.NumberOfLogicalProcessors)
+$ramTotalGB = [math]::Round($cs.TotalPhysicalMemory / 1GB, 1)
+Add-Linha (&#x27;Memória RAM:    {0} GB&#x27; -f $ramTotalGB)
+Get-CimInstance Win32_PhysicalMemory | ForEach-Object {
+    Add-Linha (&#x27;  Módulo: {0} GB, {1} MHz, {2}&#x27; -f [math]::Round($_.Capacity / 1GB), $_.Speed, $_.Manufacturer)
+}
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Windows ---&#x27;
+Add-Linha (&#x27;Sistema:        {0}&#x27; -f $so.Caption)
+Add-Linha (&#x27;Versão/Build:   {0} (build {1})&#x27; -f $so.Version, $so.BuildNumber)
+Add-Linha (&#x27;Instalado em:   {0}&#x27; -f $so.InstallDate)
+$ligadoDesde = $so.LastBootUpTime
+Add-Linha (&#x27;Ligado desde:   {0} ({1} dia(s) sem reiniciar)&#x27; -f $ligadoDesde, ((Get-Date) - $ligadoDesde).Days)
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Discos ---&#x27;
+Get-PhysicalDisk | ForEach-Object {
+    Add-Linha (&#x27;Disco: {0} | {1} | {2} GB | Saúde: {3}&#x27; -f $_.FriendlyName, $_.MediaType, [math]::Round($_.Size / 1GB), $_.HealthStatus)
+}
+Get-Volume | Where-Object { $_.DriveLetter } | ForEach-Object {
+    Add-Linha (&#x27;  {0}: {1} GB livres de {2} GB&#x27; -f $_.DriveLetter, [math]::Round($_.SizeRemaining / 1GB, 1), [math]::Round($_.Size / 1GB, 1))
+}
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Rede ---&#x27;
+Get-NetIPConfiguration | Where-Object { $_.IPv4Address } | ForEach-Object {
+    Add-Linha (&#x27;Adaptador:      {0}&#x27; -f $_.InterfaceAlias)
+    Add-Linha (&#x27;  IP:           {0}&#x27; -f ($_.IPv4Address.IPAddress -join &#x27;, &#x27;))
+    Add-Linha (&#x27;  Gateway:      {0}&#x27; -f ($_.IPv4DefaultGateway.NextHop -join &#x27;, &#x27;))
+    Add-Linha (&#x27;  DNS:          {0}&#x27; -f ($_.DNSServer.ServerAddresses -join &#x27;, &#x27;))
+}
+Get-NetAdapter -Physical | Where-Object { $_.Status -eq &#x27;Up&#x27; } | ForEach-Object {
+    Add-Linha (&#x27;  MAC ({0}): {1}&#x27; -f $_.Name, $_.MacAddress)
+}
+Add-Linha &#x27;&#x27;
+Add-Linha &#x27;--- Programas instalados ---&#x27;
+$chaves = @(
+    &#x27;HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*&#x27;,
+    &#x27;HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*&#x27;,
+    &#x27;HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*&#x27;
+)
+$programas = Get-ItemProperty $chaves |
+    Where-Object { $_.DisplayName } |
+    Select-Object -ExpandProperty DisplayName |
+    Sort-Object -Unique
+Add-Linha (&#x27;Total: {0} programa(s)&#x27; -f $programas.Count)
+foreach ($programa in $programas) {
+    Add-Linha (&#x27;  - {0}&#x27; -f $programa)
+}
+
+# Mostra na tela
+$linhas | ForEach-Object { Write-Host $_ }
+
+# Oferece salvar em .txt na Área de Trabalho
+Write-Host &#x27;&#x27;
+$resposta = Read-Host &#x27;Salvar este relatório em .txt na Área de Trabalho? (S/N)&#x27;
+if ($resposta -match &#x27;^[sS]&#x27;) {
+    $nomeArquivo = &#x27;relatorio-sistema-{0}.txt&#x27; -f (Get-Date -Format &#x27;yyyyMMdd-HHmm&#x27;)
+    $caminho = Join-Path ([Environment]::GetFolderPath(&#x27;Desktop&#x27;)) $nomeArquivo
+    $linhas | Set-Content -LiteralPath $caminho -Encoding UTF8
+    Write-Host (&#x27;Relatório salvo em: {0}&#x27; -f $caminho) -ForegroundColor Green
+}</pre>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -1712,5 +2183,54 @@ showSection = function(id){
     </div>
   </div>
 </div>
+
+<script>
+// ─── SCRIPTS DE MANUTENÇÃO ───────────────────────────────────────────────────
+function toggleMaint(id, btn) {
+  const code = document.getElementById('maint-code-' + id);
+  const open = code.classList.toggle('open');
+  btn.innerHTML = open ? '🙈 Ocultar script' : '👁️ Ver script';
+}
+function maintText(id) {
+  return document.getElementById('maint-code-' + id).textContent.replace(/^\n+|\n+$/g, '') + '\n';
+}
+function copyMaint(id, btn) {
+  const text = maintText(id);
+  const orig = btn.innerHTML;
+  const done = () => {
+    btn.innerHTML = '✅ Copiado! Cole no PowerShell (Ctrl+V)';
+    setTimeout(() => { btn.innerHTML = orig; }, 3500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyMaint(text, done));
+  } else {
+    fallbackCopyMaint(text, done);
+  }
+}
+function fallbackCopyMaint(text, done) {
+  const tmp = document.createElement('textarea');
+  tmp.value = text;
+  tmp.style.position = 'fixed';
+  tmp.style.opacity = '0';
+  document.body.appendChild(tmp);
+  tmp.focus();
+  tmp.select();
+  document.execCommand('copy');
+  document.body.removeChild(tmp);
+  done();
+}
+function downloadMaint(id, filename) {
+  // BOM no início para o PowerShell 5.1 ler os acentos corretamente
+  const blob = new Blob(['\ufeff' + maintText(id)], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+</script>
 </body>
 </html>
